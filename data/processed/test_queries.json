@@ -1,0 +1,86 @@
+[
+  {
+    "query_id": "q01",
+    "category": "exact_match",
+    "query": "diffusion tensor magnetic resonance imaging newborn cerebral white matter",
+    "relevant_doc_ids": ["4983"],
+    "description": "Verbatim keyword match targeting neonatal cerebral white matter MRI imaging."
+  },
+  {
+    "query_id": "q02",
+    "category": "exact_match",
+    "query": "zinc-finger nuclease genome editing in human ESCs",
+    "relevant_doc_ids": ["36474"],
+    "description": "Exact match for zinc-finger nucleases (ZFN) applied to embryonic stem cells."
+  },
+  {
+    "query_id": "q03",
+    "category": "exact_match",
+    "query": "simplifying likelihood ratios for diagnostic decisions",
+    "relevant_doc_ids": ["70490"],
+    "description": "Exact match targeting clinician methods for calculating likelihood ratios."
+  },
+  {
+    "query_id": "q04",
+    "category": "exact_match",
+    "query": "mammalian target of rapamycin signaling pathway in temporal lobe epilepsy",
+    "relevant_doc_ids": ["116792"],
+    "description": "Exact keyword match for mTOR pathway in rodent temporal lobe epilepsy models."
+  },
+  {
+    "query_id": "q05",
+    "category": "paraphrase",
+    "query": "how severe excess body weight damages blood flow in deep abdominal fat",
+    "relevant_doc_ids": ["79447"],
+    "description": "Paraphrase of arteriolar dysfunction in visceral adipose tissue during obesity without using matching keywords."
+  },
+  {
+    "query_id": "q06",
+    "category": "paraphrase",
+    "query": "relationship between high body fat and failure of the body to respond to insulin",
+    "relevant_doc_ids": ["120626"],
+    "description": "Conceptual paraphrase describing mechanisms linking obesity to insulin resistance and diabetes."
+  },
+  {
+    "query_id": "q07",
+    "category": "paraphrase",
+    "query": "reservoir of regenerative cells in skull joints for head skeleton repair",
+    "relevant_doc_ids": ["104130"],
+    "description": "Synonym-based description of cranial suture niches for mesenchymal stem cells."
+  },
+  {
+    "query_id": "q08",
+    "category": "paraphrase",
+    "query": "mother to fetus viral transmission due to altered maternal immune system",
+    "relevant_doc_ids": ["92308"],
+    "description": "Paraphrase for gestational HCV vertical transmission caused by altered immune tolerance."
+  },
+  {
+    "query_id": "q09",
+    "category": "technical_terminology",
+    "query": "PBMC methylome and allele-specific methylation",
+    "relevant_doc_ids": ["18670"],
+    "description": "Tests biomedical acronyms and specialized epigenomic terminology (PBMC, methylome, ASM)."
+  },
+  {
+    "query_id": "q10",
+    "category": "technical_terminology",
+    "query": "MDSC expansion via S100A9 and CD33 pathway",
+    "relevant_doc_ids": ["5836"],
+    "description": "Tests specific immunologic abbreviations (MDSC) and molecular pathway targets (S100A9, CD33)."
+  },
+  {
+    "query_id": "q11",
+    "category": "ambiguity",
+    "query": "model complexity and fit",
+    "relevant_doc_ids": ["70115"],
+    "description": "Short, broad statistical phrase testing disambiguation toward Bayesian deviance measures."
+  },
+  {
+    "query_id": "q12",
+    "category": "ambiguity",
+    "query": "stem cell development",
+    "relevant_doc_ids": ["92499"],
+    "description": "Broad query testing retrieval of general hematopoietic stem cell developmental journey versus specific tissue lineages."
+  }
+]
