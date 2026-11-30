@@ -1,6 +1,7 @@
 import json
 from keyword_search import TFIDFSearch
 from semantic_search import SemanticSearch
+from hybrid_search import HybridSearch
 
 
 def _extract_relevant_ids(item: dict) -> set[str]:
@@ -75,16 +76,22 @@ if __name__ == "__main__":
   print("Initializing search engines...")
   tfidf_engine = TFIDFSearch()
   semantic_engine = SemanticSearch()
+  hybrid_engine = HybridSearch(
+      tfidf_engine=tfidf_engine, semantic_engine=semantic_engine, alpha=0.5
+  )
 
   print("\n--- Evaluating TF-IDF (Keyword) Search ---")
   tfidf_hit, tfidf_mrr = evaluate_search_engine(tfidf_engine)
 
-
   print("\n--- Evaluating Semantic Search ---")
   sem_hit, sem_mrr = evaluate_search_engine(semantic_engine)
+
+  print("\n--- Evaluating Hybrid Search (Alpha=0.5) ---")
+  hybrid_hit, hybrid_mrr = evaluate_search_engine(hybrid_engine)
 
   print("\n" + "=" * 55)
   print(f"{'Retrieval Approach':<22} | {'Hit Rate@3 (%)':<15} | {'MRR@3':<10}")
   print("=" * 55)
   print(f"{'TF-IDF (Keyword)':<22} | {tfidf_hit:<15.2f} | {tfidf_mrr:<10.4f}")
   print(f"{'Semantic Search':<22} | {sem_hit:<15.2f} | {sem_mrr:<10.4f}")
+  print(f"{'Hybrid Search':<22} | {hybrid_hit:<15.2f} | {hybrid_mrr:<10.4f}")
