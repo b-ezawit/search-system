@@ -79,6 +79,7 @@ if __name__ == "__main__":
   print("\n--- Evaluating TF-IDF (Keyword) Search ---")
   tfidf_hit, tfidf_mrr = evaluate_search_engine(tfidf_engine)
 
+
   print("\n--- Evaluating Semantic Search ---")
   sem_hit, sem_mrr = evaluate_search_engine(semantic_engine)
 
@@ -87,4 +88,3 @@ if __name__ == "__main__":
   print("=" * 55)
   print(f"{'TF-IDF (Keyword)':<22} | {tfidf_hit:<15.2f} | {tfidf_mrr:<10.4f}")
   print(f"{'Semantic Search':<22} | {sem_hit:<15.2f} | {sem_mrr:<10.4f}")
-  
