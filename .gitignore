@@ -1,0 +1,52 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+
+# C extensions
+*.so
+
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Environment Variables & Secrets
+.env
+# Raw and Large Datasets (Ignore downloaded zip/raw files, keep processed samples if light)
+data/raw/
+*.zip
+*.tar.gz
+*.csv
+*.jsonl
+
+
+# Model Checkpoints & Pretrained Weights
+models/
+*.pt
+*.bin
+*.safetensors
+*.onnx
+
+# Jupyter Notebook Checkpoints
+.ipynb_checkpoints
+*/.ipynb_checkpoints/
+
+# IDE & Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+
+# Testing & Coverage reports
+.pytest_cache/
+.coverage
+htmlcov/
