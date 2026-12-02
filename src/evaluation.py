@@ -18,20 +18,17 @@ def evaluate_search_engine(
 
   for item in test_data:
     query = item["query"]
-    relevant_doc_ids = {str(v) for v in item["relevant_doc_ids"]}
+    relevant_doc_id = str(item["relevant_doc_ids"][0])
 
-    # Retrieve top 3 results
     results = search_engine.search(query, top_k=3)
     retrieved_doc_ids = [str(res["doc_id"]) for res in results]
 
-    # 1. Evaluate Hit Rate@3
-    if any(doc_id in relevant_doc_ids for doc_id in retrieved_doc_ids):
+    if relevant_doc_id in retrieved_doc_ids:
       hit_count += 1
 
-    # 2. Evaluate MRR@3
     rr = 0.0
     for rank, doc_id in enumerate(retrieved_doc_ids, start=1):
-      if doc_id in relevant_doc_ids:
+      if doc_id == relevant_doc_id:
         rr = 1.0 / rank
         break
     reciprocal_ranks.append(rr)
