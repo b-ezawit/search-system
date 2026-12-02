@@ -5,7 +5,10 @@ from semantic_search import SemanticSearch
 
 
 class HybridSearch:
-  """Hybrid Search Engine combining TF-IDF (keyword) and Dense Embeddings (semantic) retrieval."""
+  """Hybrid Search Engine combining TF-IDF (keyword) and Dense Embeddings (semantic) retrieval
+   
+          combination: score = alpha * semantic_score + (1 - alpha) * tfidf_score.
+   """
 
   def __init__(
       self,
@@ -13,9 +16,7 @@ class HybridSearch:
       semantic_engine: SemanticSearch = None,
       alpha: float = 0.5,
   ):
-    """
-        combination: score = alpha * semantic_score + (1 - alpha) * tfidf_score.
-    """
+   
     self.tfidf = tfidf_engine if tfidf_engine is not None else TFIDFSearch()
     self.semantic = (
         semantic_engine if semantic_engine is not None else SemanticSearch()
@@ -50,7 +51,7 @@ class HybridSearch:
           "doc_id": self.doc_ids[idx],
           "title": self.documents[idx].get("title", ""),
           "text": self.documents[idx].get("text", ""),
-          "score": float(fused_scores[idx]),
+          "Fused score": float(fused_scores[idx]),
           "tfidf_score": float(tfidf_scores[idx]),
           "semantic_score": float(semantic_scores[idx]),
       })
