@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Science Fact Search</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="science-bg" aria-hidden="true"></div>
+
+  <main class="container">
+    <header class="hero">
+      <div class="badge">BEIR SciFact &middot; 30 Curated Research Abstracts</div>
+      <h1>Welcome to Science Fact</h1>
+      <p class="subtitle">
+        Explore biomedical and statistical discoveries using exact keyword matching or semantic meaning.
+      </p>
+    </header>
+
+    <section class="search-panel">
+      <div class="mode-row">
+        <span class="mode-label">Search Engine</span>
+        <div class="mode-toggle" role="group" aria-label="Search Mode">
+          <button type="button" class="toggle-btn active" data-mode="keyword">
+            Keyword Search
+          </button>
+          <button type="button" class="toggle-btn" data-mode="semantic">
+            Semantic Search
+          </button>
+        </div>
+      </div>
+
+      <form id="search-form" class="search-box">
+        <input
+          type="text"
+          id="query-input"
+          placeholder="Search any science topic, gene, or medical concept..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" id="search-btn">Search</button>
+      </form>
+
+      <div class="assist-row">
+        <div class="select-group">
+          <label for="topic-select">Topics</label>
+          <select id="topic-select">
+            <option value="">-- Select a science topic --</option>
+          </select>
+        </div>
+
+        <div class="select-group">
+          <label for="preset-select">Search for me</label>
+          <select id="preset-select" disabled>
+            <option value="">-- Pick a topic first --</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <div id="status" class="status"></div>
+    <section id="results" class="results"></section>
+
+    <section class="scope-section">
+      <div class="scope-header">
+        <h2>Scope of Science Fact</h2>
+        <p class="scope-desc">
+          Our 30-document collection spans six core scientific domains. Browse the rotating topic cards below to see what is covered—or click any card to load curated queries for that domain.
+        </p>
+      </div>
+
+      <div class="carousel-viewport">
+        <div id="carousel-track" class="carousel-track"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -4,36 +4,6 @@ from semantic_search import SemanticSearch
 from hybrid_search import HybridSearch
 
 
-def _extract_relevant_ids(item: dict) -> set[str]:
-  """Extracts ground-truth relevant document IDs regardless of schema key name."""
-  for key in (
-      "relevant_doc_id",
-      "doc_id",
-      "target_doc_id",
-      "relevant_id",
-      "gold_doc_id",
-  ):
-    if key in item and item[key] is not None:
-      val = item[key]
-      if isinstance(val, list):
-        return {str(v) for v in val}
-      return {str(val)}
-
-  for key in ("relevant_doc_ids", "relevant_ids", "doc_ids", "qrels"):
-    if key in item and item[key] is not None:
-      val = item[key]
-      if isinstance(val, dict):
-        return {str(k) for k, score in val.items() if score > 0}
-      if isinstance(val, list):
-        return {str(v) for v in val}
-      return {str(val)}
-
-  raise KeyError(
-      "Could not find a relevant document ID field in test query item. "
-      f"Available keys: {list(item.keys())}"
-  )
-
-
 def evaluate_search_engine(
     search_engine, test_queries_file="data/processed/test_queries.json"
 ):
@@ -48,7 +18,7 @@ def evaluate_search_engine(
 
   for item in test_data:
     query = item["query"]
-    relevant_doc_ids = _extract_relevant_ids(item)
+    relevant_doc_ids = {str(v) for v in item["relevant_doc_ids"]}
 
     # Retrieve top 3 results
     results = search_engine.search(query, top_k=3)

@@ -45,6 +45,8 @@ class TFIDFSearch:
     """
     # Transform query to TF-IDF vector space
     query_vector = self.vectorizer.transform([query])
+    # “I forgot my password”  →  [0.12, -0.45, 0.81, 0.32, ...]
+
 
     # Compute cosine similarity between query and all document vectors
     scores = cosine_similarity(query_vector, self.tfidf_matrix).flatten()
