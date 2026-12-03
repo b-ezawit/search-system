@@ -26,6 +26,8 @@ class TFIDFSearch:
     self.doc_ids = [doc["doc_id"] for doc in self.documents]
 
     self.tfidf_matrix = self.vectorizer.fit_transform(corpus_texts)
+    #                                   fit--calculates the IDF of the vocabulary
+    #                                   transform--generates a tfidf vector for each document
     print(
         f"Indexed {len(self.documents)} documents with"
         f" {self.tfidf_matrix.shape[1]} vocabulary features."

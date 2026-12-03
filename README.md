@@ -1,5 +1,6 @@
 # Semantic Search and Information Retrieval System
 
+
 A comparative study and implementation of **Keyword-based Search (TF-IDF)**, **Dense Semantic Search (Sentence-Transformers)**, and **Hybrid Search** on scientific literature from the BEIR SciFact dataset.
 
 ---

@@ -68,7 +68,7 @@ if __name__ == "__main__":
   for rank, res in enumerate(results, start=1):
     print(
         f"\nRank {rank} | Doc ID: {res['doc_id']} | Hybrid Score:"
-        f" {res['score']:.4f} (TF-IDF: {res['tfidf_score']:.4f}, Semantic:"
+        f" {res['Fused score']:.4f} (TF-IDF: {res['tfidf_score']:.4f}, Semantic:"
         f" {res['semantic_score']:.4f})"
     )
     print(f"Title: {res['title']}")
